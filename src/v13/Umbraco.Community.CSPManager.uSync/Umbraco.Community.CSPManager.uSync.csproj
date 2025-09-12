@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  
+  <ItemGroup>
+    <PackageReference Include="uSync.BackOffice" Version="13.3.1" />
+    <PackageReference Include="Umbraco.Community.CSPManager" Version="1.4.2">
+      <ExcludeAssets>buildTransitive;build</ExcludeAssets>
+    </PackageReference>
+  </ItemGroup>
+</Project>
