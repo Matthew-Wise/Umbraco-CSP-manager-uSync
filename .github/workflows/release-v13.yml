@@ -1,0 +1,43 @@
+name: Release v13 Package
+permissions:
+  contents: read
+
+on:
+  push:
+    tags:
+      - 'v13-*'
+
+env:
+  PROJECT_V13: "./src/v13/Umbraco.Community.CSPManager.uSync/Umbraco.Community.CSPManager.uSync.csproj"
+  OUT_FOLDER: ./build-out/
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract version from tag
+        id: version
+        run: |
+          VERSION=${GITHUB_REF#refs/tags/v13-}
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "Version: $VERSION"
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Build & Pack package
+        run: dotnet pack ${{ env.PROJECT_V13 }} -c Release -p:Version=${{ steps.version.outputs.version }} --output ${{ env.OUT_FOLDER }}
+
+      - name: Publish to NuGet
+        run: |
+          for package in ${{ env.OUT_FOLDER }}*.nupkg; do
+            echo "Publishing $package"
+            dotnet nuget push "$package" --api-key ${{ secrets.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
+          done

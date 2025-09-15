@@ -1,0 +1,47 @@
+name: Build PR
+permissions:
+  contents: read
+  pull-requests: write
+
+on:
+  pull_request:
+    branches:
+    - main
+
+env:
+  PROJECT_V13: "./src/v13/Umbraco.Community.CSPManager.uSync/Umbraco.Community.CSPManager.uSync.csproj"
+  PROJECT_V16: "./src/v16/Umbraco.Community.CSPManager.uSync/Umbraco.Community.CSPManager.uSync.csproj"
+  OUT_FOLDER: ./build-out/
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: |
+          8.0.x
+          9.0.x
+
+    - name: Build & Pack v13 package
+      run: dotnet pack ${{ env.PROJECT_V13 }} -c Release -p:Version=1.0.0-pr.${{ github.event.number }} --output ${{ env.OUT_FOLDER }}v13/
+
+    - name: Build & Pack v16 package
+      run: dotnet pack ${{ env.PROJECT_V16 }} -c Release -p:Version=2.0.0-pr.${{ github.event.number }} --output ${{ env.OUT_FOLDER }}v16/
+
+    - name: Upload v13 artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: pr-packages-v13
+        path: ${{ env.OUT_FOLDER }}v13/*.nupkg
+
+    - name: Upload v16 artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: pr-packages-v16
+        path: ${{ env.OUT_FOLDER }}v16/*.nupkg

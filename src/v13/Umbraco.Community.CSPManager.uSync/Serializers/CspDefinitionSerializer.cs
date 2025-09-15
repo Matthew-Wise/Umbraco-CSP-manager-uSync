@@ -8,7 +8,7 @@ namespace Umbraco.Community.CSPManager.uSync.Serializers;
 [SyncSerializer("f8c88eea-50c1-4146-95e9-a3c148339aea", "Csp Manager Serializer", "CspManager")]
 public class CspDefinitionSerializer : SyncSerializerRoot<CspDefinition>, ISyncSerializer<CspDefinition>
 {
-   private readonly ICspService _cspService;
+    private readonly ICspService _cspService;
 
     public CspDefinitionSerializer(
         ILogger<CspDefinitionSerializer> logger,
@@ -107,7 +107,7 @@ public class CspDefinitionSerializer : SyncSerializerRoot<CspDefinition>, ISyncS
         return SyncAttempt<XElement>.Succeed(alias, node, ChangeType.Export, []);
     }
 
-	private static XElement SerializeSources(CspDefinition item, SyncSerializerOptions options)
+    private static XElement SerializeSources(CspDefinition item, SyncSerializerOptions options)
     {
         // you can do this, turn the item in to a xelement, or you could just serialize it all in json
         // and get it back, the diffrence if the xml lets you have better change tracking in the uSync ui.

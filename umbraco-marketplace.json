@@ -1,0 +1,29 @@
+{
+    "$schema": "https://marketplace.umbraco.com/umbraco-marketplace-schema.json",
+    "AuthorDetails": {
+        "Name": "Matt Wise",
+        "ImageUrl": "https://github.com/Matthew-Wise.png",
+        "Contributors": [
+            {
+                "Name": "Kevin Jump",
+                "Url": "https://github.com/kevinjump"
+            }
+        ]
+    },
+    "Category": "Developer Tools",
+    "LicenseTypes": [
+        "Free"
+    ],
+    "IssueTrackerUrl": "https://github.com/Matthew-Wise/Umbraco-CSP-manager-usync/issues",
+    "PackageType": "Package",
+    "Screenshots": [
+        {
+            "ImageUrl": "https://raw.githubusercontent.com/Matthew-Wise/Umbraco-CSP-manager-usync/main/images/v16-diff.png",
+            "Caption": "v16 Diff"
+        },
+        {
+            "ImageUrl": "https://raw.githubusercontent.com/Matthew-Wise/Umbraco-CSP-manager-usync/main/images/v13-diff.png",
+            "Caption": "v13 Diff"
+        }
+    ]
+}
