@@ -5,6 +5,25 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+
+  <PropertyGroup>
+		<Product>Umbraco.Community.CSPManager.uSync</Product>
+		<PackageId>Umbraco.Community.CSPManager.uSync</PackageId>
+		<Title>Umbraco.Community.CSPManager.uSync</Title>
+		<Description>uSync support for Umbraco.Community.CSPManager</Description>
+		<PackageTags>umbraco plugin package umbraco-marketplace Content-Security-Policy security CSP csp Content Security Policy uSync</PackageTags>
+		<RootNamespace>Umbraco.Community.CSPManager.uSync</RootNamespace>
+		<Authors>Matt Wise</Authors>
+		<Copyright>$([System.DateTime]::UtcNow.ToString(`yyyy`)) © Matt Wise</Copyright>
+		<PackageProjectUrl>https://github.com/Matthew-Wise/Umbraco-CSP-manager-usync</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/Matthew-Wise/Umbraco-CSP-manager-usync</RepositoryUrl>
+		<PackageReadmeFile>README_nuget_v13.md</PackageReadmeFile>
+		<RepositoryType>git</RepositoryType>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<PackageIcon>icon.png</PackageIcon>
+		<IncludeSymbols>true</IncludeSymbols>
+		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
+	</PropertyGroup>
   
   <ItemGroup>
     <PackageReference Include="uSync.BackOffice" Version="13.3.1" />
@@ -12,4 +31,15 @@
       <ExcludeAssets>buildTransitive;build</ExcludeAssets>
     </PackageReference>
   </ItemGroup>
+
+  <ItemGroup>
+		<None Include="..\..\..\docs\README_nuget_v13.md">
+			<Pack>True</Pack>
+			<PackagePath>\</PackagePath>
+		</None>
+		<None Include="..\..\..\images\icon.png">
+			<Pack>True</Pack>
+			<PackagePath>\</PackagePath>
+		</None>
+	</ItemGroup>
 </Project>
