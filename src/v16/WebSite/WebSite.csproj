@@ -6,7 +6,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Umbraco.Cms" Version="16.2.0" />
+    <PackageReference Include="Umbraco.Cms" Version="16.5.1" />
     <PackageReference Include="Umbraco.Community.CSPManager" Version="2.1.0" />
     <PackageReference Include="uSync" Version="16.*" />
 
